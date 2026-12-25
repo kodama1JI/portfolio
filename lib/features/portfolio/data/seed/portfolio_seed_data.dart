@@ -43,10 +43,19 @@ class PortfolioSeedData {
         title: 'Careppo',
         description:
             'A mobile car rental app built with Flutter. Users can browse available cars, view photos, specifications, and features, and track requests. It includes login and a guest mode, integrates with a backend API for bookings, and uses Provider with Shared Preferences for local storage. The interface also covers account status updates and online communication.',
-        liveUrl:
-            'https://play.google.com/store/apps/details?id=com.ismaeel.careppo&pli=1',
         imageUrl: 'assets/images/careppo_cover.jpg',
         techStack: ['Flutter', 'Provider', 'Shared Preferences', 'Backend API'],
+        isPaused: true,
+      ),
+      Project(
+        id: 'proj-account-ledger',
+        title: 'Account Ledger',
+        description:
+            'A mobile accounting app for shops. The home screen shows cash balance, customer debts, and supplier debts. It records cash and credit sales and purchases, settles open debts with a PDF receipt, manages customers and suppliers, creates account statements, prepares financial inventory reports, and archives closed history while keeping live balances. Demo account: test@gmail.com / qwertyui.',
+        liveUrl:
+            'https://www.mediafire.com/file/llnsvtz4nl3pdwf/app-release.apk/file',
+        imageUrl: 'assets/images/account_ledger_cover.jpg',
+        techStack: ['Flutter', 'Firebase', 'Cubit', 'go_router'],
       ),
       Project(
         id: 'proj-myfacility',
@@ -60,7 +69,12 @@ class PortfolioSeedData {
       ),
     ],
     skills: const [
-      Skill(id: 's1', category: 'Programming', name: 'Flutter', iconKey: 'flutter'),
+      Skill(
+        id: 's1',
+        category: 'Programming',
+        name: 'Flutter',
+        iconKey: 'flutter',
+      ),
       Skill(id: 's2', category: 'Programming', name: 'Dart', iconKey: 'dart'),
       Skill(
         id: 's3',
@@ -84,12 +98,7 @@ class PortfolioSeedData {
       Skill(id: 's7', category: 'Web', name: 'CSS', iconKey: 'web'),
       Skill(id: 's8', category: 'Web', name: 'JavaScript', iconKey: 'web'),
       Skill(id: 's9', category: 'Web', name: 'PHP', iconKey: 'web'),
-      Skill(
-        id: 's10',
-        category: 'Backend',
-        name: 'NestJS',
-        iconKey: 'nestjs',
-      ),
+      Skill(id: 's10', category: 'Backend', name: 'NestJS', iconKey: 'nestjs'),
     ],
     educations: [
       Education(

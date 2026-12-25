@@ -20,8 +20,8 @@ class ProjectsSection extends StatelessWidget {
     final crossAxisCount = context.isDesktop
         ? 2
         : context.isTablet
-            ? 2
-            : 1;
+        ? 2
+        : 1;
 
     return AnimatedSection(
       id: 'projects-section',
@@ -103,13 +103,41 @@ class _ProjectCardState extends State<_ProjectCard>
   Future<void> _open(String? url) async {
     if (url == null || url.isEmpty) return;
     final uri = Uri.parse(url);
-    final opened = await launchUrl(
-      uri,
-      mode: LaunchMode.externalApplication,
-    );
+    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!opened) {
       await launchUrl(uri, webOnlyWindowName: '_blank');
     }
+  }
+
+  Future<void> _handleProjectAction() async {
+    if (widget.project.isPaused) {
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) {
+          final colors = dialogContext.appColors;
+          return AlertDialog(
+            backgroundColor: colors.surface,
+            title: Text(
+              'projects.paused_title'.tr(),
+              style: AppTextStyles.titleMedium(colors),
+            ),
+            content: Text(
+              'projects.paused_message'.tr(),
+              style: AppTextStyles.bodyMedium(colors),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: Text('projects.paused_close'.tr()),
+              ),
+            ],
+          );
+        },
+      );
+      return;
+    }
+    await _open(widget.project.liveUrl ?? widget.project.githubUrl);
   }
 
   Widget _coverImage(String url) {
@@ -169,9 +197,7 @@ class _ProjectCardState extends State<_ProjectCard>
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: BorderRadius.circular(AppDimens.radius20),
-          border: Border.all(
-            color: _isHovered ? colors.accent : colors.border,
-          ),
+          border: Border.all(color: _isHovered ? colors.accent : colors.border),
           boxShadow: _isHovered
               ? [
                   BoxShadow(
@@ -190,13 +216,19 @@ class _ProjectCardState extends State<_ProjectCard>
               children: [
                 if (project.imageUrl != null)
                   MouseRegion(
-                    cursor: project.liveUrl != null
+                    cursor:
+                        project.isPaused ||
+                            project.liveUrl != null ||
+                            project.githubUrl != null
                         ? SystemMouseCursors.click
                         : MouseCursor.defer,
                     child: GestureDetector(
-                      onTap: project.liveUrl == null
-                          ? null
-                          : () => _open(project.liveUrl),
+                      onTap:
+                          project.isPaused ||
+                              project.liveUrl != null ||
+                              project.githubUrl != null
+                          ? _handleProjectAction
+                          : null,
                       child: _ProjectCoverFrame(
                         child: Stack(
                           fit: StackFit.expand,
@@ -217,28 +249,42 @@ class _ProjectCardState extends State<_ProjectCard>
                               opacity: _isHovered ? 1 : 0,
                               duration: const Duration(milliseconds: 200),
                               child: Container(
-                                color: colors.background.withValues(alpha: 0.45),
+                                color: colors.background.withValues(
+                                  alpha: 0.45,
+                                ),
                                 alignment: Alignment.center,
-                                child: project.liveUrl != null
+                                child: project.isPaused
                                     ? ElevatedButton.icon(
-                                        onPressed: () => _open(project.liveUrl),
+                                        onPressed: _handleProjectAction,
+                                        icon: const Icon(
+                                          Icons.pause_circle_outline_rounded,
+                                          size: 18,
+                                        ),
+                                        label: Text(
+                                          'projects.paused_action'.tr(),
+                                        ),
+                                      )
+                                    : project.liveUrl != null
+                                    ? ElevatedButton.icon(
+                                        onPressed: _handleProjectAction,
                                         icon: const Icon(
                                           Icons.download_rounded,
                                           size: 18,
                                         ),
-                                        label: Text('projects.download_app'.tr()),
+                                        label: Text(
+                                          'projects.download_app'.tr(),
+                                        ),
                                       )
                                     : project.githubUrl == null
-                                        ? const SizedBox.shrink()
-                                        : ElevatedButton.icon(
-                                            onPressed: () =>
-                                                _open(project.githubUrl),
-                                            icon: const Icon(
-                                              Icons.code_rounded,
-                                              size: 18,
-                                            ),
-                                            label: Text('projects.view_code'.tr()),
-                                          ),
+                                    ? const SizedBox.shrink()
+                                    : ElevatedButton.icon(
+                                        onPressed: _handleProjectAction,
+                                        icon: const Icon(
+                                          Icons.code_rounded,
+                                          size: 18,
+                                        ),
+                                        label: Text('projects.view_code'.tr()),
+                                      ),
                               ),
                             ),
                           ],
@@ -292,27 +338,33 @@ class _ProjectCardState extends State<_ProjectCard>
                                 ),
                                 child: Text(
                                   tech,
-                                  style: AppTextStyles.labelMedium(colors)
-                                      .copyWith(color: colors.textSecondary),
+                                  style: AppTextStyles.labelMedium(
+                                    colors,
+                                  ).copyWith(color: colors.textSecondary),
                                 ),
                               ),
                             )
                             .toList(),
                       ),
-                      if (project.liveUrl != null || project.githubUrl != null) ...[
+                      if (project.isPaused ||
+                          project.liveUrl != null ||
+                          project.githubUrl != null) ...[
                         const SizedBox(height: AppDimens.space16),
                         TextButton.icon(
-                          onPressed: () =>
-                              _open(project.liveUrl ?? project.githubUrl),
+                          onPressed: _handleProjectAction,
                           icon: Icon(
-                            project.liveUrl != null
+                            project.isPaused
+                                ? Icons.pause_circle_outline_rounded
+                                : project.liveUrl != null
                                 ? Icons.download_rounded
                                 : Icons.open_in_new_rounded,
                             size: 16,
                             color: colors.accent,
                           ),
                           label: Text(
-                            project.liveUrl != null
+                            project.isPaused
+                                ? 'projects.paused_action'.tr()
+                                : project.liveUrl != null
                                 ? 'projects.download_app'.tr()
                                 : 'projects.github'.tr(),
                             style: AppTextStyles.bodyMedium(colors).copyWith(
@@ -340,10 +392,7 @@ class _ProjectCardState extends State<_ProjectCard>
                     return Opacity(
                       opacity: (1 - t) * 0.35,
                       child: Transform.translate(
-                        offset: Offset(
-                          -120 + t * 420,
-                          -40 + t * 80,
-                        ),
+                        offset: Offset(-120 + t * 420, -40 + t * 80),
                         child: Transform.rotate(
                           angle: -0.55,
                           child: Align(
@@ -383,9 +432,6 @@ class _ProjectCoverFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 1024 / 948,
-      child: child,
-    );
+    return AspectRatio(aspectRatio: 1024 / 948, child: child);
   }
 }

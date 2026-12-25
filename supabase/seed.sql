@@ -52,10 +52,20 @@ insert into public.projects (
   'Careppo',
   'A mobile car rental app built with Flutter. Users can browse available cars, view photos, specifications, and features, and track requests. It includes login and a guest mode, integrates with a backend API for bookings, and uses Provider with Shared Preferences for local storage. The interface also covers account status updates and online communication.',
   null,
-  'https://play.google.com/store/apps/details?id=com.ismaeel.careppo&pli=1',
+  null,
   'assets/images/careppo_cover.jpg',
   array['Flutter', 'Provider', 'Shared Preferences', 'Backend API'],
   0,
+  true
+),
+(
+  'Account Ledger',
+  'A mobile accounting app for shops. The home screen shows cash balance, customer debts, and supplier debts. It records cash and credit sales and purchases, settles open debts with a PDF receipt, manages customers and suppliers, creates account statements, prepares financial inventory reports, and archives closed history while keeping live balances. Demo account: test@gmail.com / qwertyui.',
+  null,
+  'https://www.mediafire.com/file/llnsvtz4nl3pdwf/app-release.apk/file',
+  'assets/images/account_ledger_cover.jpg',
+  array['Flutter', 'Firebase', 'Cubit', 'go_router'],
+  1,
   true
 ),
 (
@@ -65,7 +75,7 @@ insert into public.projects (
   'https://www.mediafire.com/file/va2t023izfaz6yi/MyFacility_new.apk/file',
   'assets/images/myfacility_cover.jpg',
   array['Flutter', 'Dart', 'PDF Export'],
-  1,
+  2,
   true
 );
 

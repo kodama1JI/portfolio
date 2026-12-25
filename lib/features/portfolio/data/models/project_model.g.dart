@@ -20,6 +20,7 @@ _ProjectModel _$ProjectModelFromJson(Map<String, dynamic> json) =>
               .toList() ??
           const [],
       isFeatured: json['is_featured'] as bool? ?? true,
+      isPaused: json['is_paused'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ProjectModelToJson(_ProjectModel instance) =>
@@ -32,4 +33,5 @@ Map<String, dynamic> _$ProjectModelToJson(_ProjectModel instance) =>
       'image_url': instance.imageUrl,
       'tech_stack': instance.techStack,
       'is_featured': instance.isFeatured,
+      'is_paused': instance.isPaused,
     };

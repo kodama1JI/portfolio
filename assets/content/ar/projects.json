@@ -4,10 +4,22 @@
     "title": "Careppo",
     "description": "تطبيق جوال لتأجير السيارات مبني بـ Flutter. يتيح للمستخدم عرض السيارات المتاحة وتفاصيلها من صور ومواصفات وميزات، وتتبع الطلبات. يدعم تسجيل الدخول ووضع الضيف، ويتكامل مع واجهة خلفية للحجوزات، ويستخدم Provider مع Shared Preferences للتخزين المحلي. تشمل الواجهة تحديثات حالة الحساب والتواصل عبر الإنترنت.",
     "github_url": null,
-    "live_url": "https://play.google.com/store/apps/details?id=com.ismaeel.careppo&pli=1",
+    "live_url": null,
     "image_url": "assets/images/careppo_cover.jpg",
     "tech_stack": ["Flutter", "Provider", "Shared Preferences", "Backend API"],
-    "is_featured": true
+    "is_featured": true,
+    "is_paused": true
+  },
+  {
+    "id": "proj-account-ledger",
+    "title": "دفتر الحساب",
+    "description": "تطبيق جوّال لإدارة حسابات المحل: المبيعات والمشتريات، النقد والدين، ديون الزبائن والموردين، كشوف الحساب، والجرد المالي. تعرض الصفحة الرئيسية الرصيد النقدي والديون، ويسجّل التطبيق الفواتير نقداً أو ديناً، ويتيح تسوية الديون المفتوحة وتصدير التقارير PDF وأرشفة الحركات المغلقة. حساب التجربة: البريد test@gmail.com وكلمة المرور qwertyui.",
+    "github_url": null,
+    "live_url": "https://www.mediafire.com/file/llnsvtz4nl3pdwf/app-release.apk/file",
+    "image_url": "assets/images/account_ledger_cover.jpg",
+    "tech_stack": ["Flutter", "Firebase", "Cubit", "go_router"],
+    "is_featured": true,
+    "is_paused": false
   },
   {
     "id": "proj-myfacility",
@@ -17,6 +29,7 @@
     "live_url": "https://www.mediafire.com/file/va2t023izfaz6yi/MyFacility_new.apk/file",
     "image_url": "assets/images/myfacility_cover.jpg",
     "tech_stack": ["Flutter", "Dart", "PDF Export"],
-    "is_featured": true
+    "is_featured": true,
+    "is_paused": false
   }
 ]

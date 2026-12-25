@@ -31,10 +31,14 @@
   "projects": {
     "eyebrow": "Projects",
     "title": "Selected work",
-    "subtitle": "Car rental and industrial facility management.",
+    "subtitle": "Car rental, shop accounting, and industrial facility management.",
     "view_code": "View code",
     "github": "Open on GitHub",
-    "download_app": "Download app"
+    "download_app": "Download app",
+    "paused_title": "Temporarily unavailable",
+    "paused_message": "The app is temporarily paused until the new update is ready to download.",
+    "paused_action": "Temporarily unavailable",
+    "paused_close": "OK"
   },
   "skills": {
     "eyebrow": "Skills",

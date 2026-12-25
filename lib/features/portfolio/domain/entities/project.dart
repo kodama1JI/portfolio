@@ -10,6 +10,7 @@ class Project extends Equatable {
     this.liveUrl,
     this.imageUrl,
     this.isFeatured = true,
+    this.isPaused = false,
   });
 
   final String id;
@@ -20,16 +21,18 @@ class Project extends Equatable {
   final String? imageUrl;
   final List<String> techStack;
   final bool isFeatured;
+  final bool isPaused;
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        description,
-        githubUrl,
-        liveUrl,
-        imageUrl,
-        techStack,
-        isFeatured,
-      ];
+    id,
+    title,
+    description,
+    githubUrl,
+    liveUrl,
+    imageUrl,
+    techStack,
+    isFeatured,
+    isPaused,
+  ];
 }

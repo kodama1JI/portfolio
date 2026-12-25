@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProjectModel {
 
- String get id; String get title; String get description;@JsonKey(name: 'github_url') String? get githubUrl;@JsonKey(name: 'live_url') String? get liveUrl;@JsonKey(name: 'image_url') String? get imageUrl;@JsonKey(name: 'tech_stack') List<String> get techStack;@JsonKey(name: 'is_featured') bool get isFeatured;
+ String get id; String get title; String get description;@JsonKey(name: 'github_url') String? get githubUrl;@JsonKey(name: 'live_url') String? get liveUrl;@JsonKey(name: 'image_url') String? get imageUrl;@JsonKey(name: 'tech_stack') List<String> get techStack;@JsonKey(name: 'is_featured') bool get isFeatured;@JsonKey(name: 'is_paused') bool get isPaused;
 /// Create a copy of ProjectModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ProjectModelCopyWith<ProjectModel> get copyWith => _$ProjectModelCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.githubUrl, githubUrl) || other.githubUrl == githubUrl)&&(identical(other.liveUrl, liveUrl) || other.liveUrl == liveUrl)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&const DeepCollectionEquality().equals(other.techStack, techStack)&&(identical(other.isFeatured, isFeatured) || other.isFeatured == isFeatured));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.githubUrl, githubUrl) || other.githubUrl == githubUrl)&&(identical(other.liveUrl, liveUrl) || other.liveUrl == liveUrl)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&const DeepCollectionEquality().equals(other.techStack, techStack)&&(identical(other.isFeatured, isFeatured) || other.isFeatured == isFeatured)&&(identical(other.isPaused, isPaused) || other.isPaused == isPaused));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,githubUrl,liveUrl,imageUrl,const DeepCollectionEquality().hash(techStack),isFeatured);
+int get hashCode => Object.hash(runtimeType,id,title,description,githubUrl,liveUrl,imageUrl,const DeepCollectionEquality().hash(techStack),isFeatured,isPaused);
 
 @override
 String toString() {
-  return 'ProjectModel(id: $id, title: $title, description: $description, githubUrl: $githubUrl, liveUrl: $liveUrl, imageUrl: $imageUrl, techStack: $techStack, isFeatured: $isFeatured)';
+  return 'ProjectModel(id: $id, title: $title, description: $description, githubUrl: $githubUrl, liveUrl: $liveUrl, imageUrl: $imageUrl, techStack: $techStack, isFeatured: $isFeatured, isPaused: $isPaused)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ProjectModelCopyWith<$Res>  {
   factory $ProjectModelCopyWith(ProjectModel value, $Res Function(ProjectModel) _then) = _$ProjectModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String description,@JsonKey(name: 'github_url') String? githubUrl,@JsonKey(name: 'live_url') String? liveUrl,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(name: 'tech_stack') List<String> techStack,@JsonKey(name: 'is_featured') bool isFeatured
+ String id, String title, String description,@JsonKey(name: 'github_url') String? githubUrl,@JsonKey(name: 'live_url') String? liveUrl,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(name: 'tech_stack') List<String> techStack,@JsonKey(name: 'is_featured') bool isFeatured,@JsonKey(name: 'is_paused') bool isPaused
 });
 
 
@@ -65,7 +65,7 @@ class _$ProjectModelCopyWithImpl<$Res>
 
 /// Create a copy of ProjectModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? githubUrl = freezed,Object? liveUrl = freezed,Object? imageUrl = freezed,Object? techStack = null,Object? isFeatured = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? githubUrl = freezed,Object? liveUrl = freezed,Object? imageUrl = freezed,Object? techStack = null,Object? isFeatured = null,Object? isPaused = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -75,6 +75,7 @@ as String?,liveUrl: freezed == liveUrl ? _self.liveUrl : liveUrl // ignore: cast
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,techStack: null == techStack ? _self.techStack : techStack // ignore: cast_nullable_to_non_nullable
 as List<String>,isFeatured: null == isFeatured ? _self.isFeatured : isFeatured // ignore: cast_nullable_to_non_nullable
+as bool,isPaused: null == isPaused ? _self.isPaused : isPaused // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String description, @JsonKey(name: 'github_url')  String? githubUrl, @JsonKey(name: 'live_url')  String? liveUrl, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'tech_stack')  List<String> techStack, @JsonKey(name: 'is_featured')  bool isFeatured)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String description, @JsonKey(name: 'github_url')  String? githubUrl, @JsonKey(name: 'live_url')  String? liveUrl, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'tech_stack')  List<String> techStack, @JsonKey(name: 'is_featured')  bool isFeatured, @JsonKey(name: 'is_paused')  bool isPaused)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProjectModel() when $default != null:
-return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liveUrl,_that.imageUrl,_that.techStack,_that.isFeatured);case _:
+return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liveUrl,_that.imageUrl,_that.techStack,_that.isFeatured,_that.isPaused);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liv
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String description, @JsonKey(name: 'github_url')  String? githubUrl, @JsonKey(name: 'live_url')  String? liveUrl, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'tech_stack')  List<String> techStack, @JsonKey(name: 'is_featured')  bool isFeatured)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String description, @JsonKey(name: 'github_url')  String? githubUrl, @JsonKey(name: 'live_url')  String? liveUrl, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'tech_stack')  List<String> techStack, @JsonKey(name: 'is_featured')  bool isFeatured, @JsonKey(name: 'is_paused')  bool isPaused)  $default,) {final _that = this;
 switch (_that) {
 case _ProjectModel():
-return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liveUrl,_that.imageUrl,_that.techStack,_that.isFeatured);case _:
+return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liveUrl,_that.imageUrl,_that.techStack,_that.isFeatured,_that.isPaused);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liv
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String description, @JsonKey(name: 'github_url')  String? githubUrl, @JsonKey(name: 'live_url')  String? liveUrl, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'tech_stack')  List<String> techStack, @JsonKey(name: 'is_featured')  bool isFeatured)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String description, @JsonKey(name: 'github_url')  String? githubUrl, @JsonKey(name: 'live_url')  String? liveUrl, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'tech_stack')  List<String> techStack, @JsonKey(name: 'is_featured')  bool isFeatured, @JsonKey(name: 'is_paused')  bool isPaused)?  $default,) {final _that = this;
 switch (_that) {
 case _ProjectModel() when $default != null:
-return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liveUrl,_that.imageUrl,_that.techStack,_that.isFeatured);case _:
+return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liveUrl,_that.imageUrl,_that.techStack,_that.isFeatured,_that.isPaused);case _:
   return null;
 
 }
@@ -216,7 +217,7 @@ return $default(_that.id,_that.title,_that.description,_that.githubUrl,_that.liv
 @JsonSerializable()
 
 class _ProjectModel extends ProjectModel {
-  const _ProjectModel({required this.id, required this.title, required this.description, @JsonKey(name: 'github_url') this.githubUrl, @JsonKey(name: 'live_url') this.liveUrl, @JsonKey(name: 'image_url') this.imageUrl, @JsonKey(name: 'tech_stack') final  List<String> techStack = const [], @JsonKey(name: 'is_featured') this.isFeatured = true}): _techStack = techStack,super._();
+  const _ProjectModel({required this.id, required this.title, required this.description, @JsonKey(name: 'github_url') this.githubUrl, @JsonKey(name: 'live_url') this.liveUrl, @JsonKey(name: 'image_url') this.imageUrl, @JsonKey(name: 'tech_stack') final  List<String> techStack = const [], @JsonKey(name: 'is_featured') this.isFeatured = true, @JsonKey(name: 'is_paused') this.isPaused = false}): _techStack = techStack,super._();
   factory _ProjectModel.fromJson(Map<String, dynamic> json) => _$ProjectModelFromJson(json);
 
 @override final  String id;
@@ -233,6 +234,7 @@ class _ProjectModel extends ProjectModel {
 }
 
 @override@JsonKey(name: 'is_featured') final  bool isFeatured;
+@override@JsonKey(name: 'is_paused') final  bool isPaused;
 
 /// Create a copy of ProjectModel
 /// with the given fields replaced by the non-null parameter values.
@@ -247,16 +249,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProjectModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.githubUrl, githubUrl) || other.githubUrl == githubUrl)&&(identical(other.liveUrl, liveUrl) || other.liveUrl == liveUrl)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&const DeepCollectionEquality().equals(other._techStack, _techStack)&&(identical(other.isFeatured, isFeatured) || other.isFeatured == isFeatured));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProjectModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.githubUrl, githubUrl) || other.githubUrl == githubUrl)&&(identical(other.liveUrl, liveUrl) || other.liveUrl == liveUrl)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&const DeepCollectionEquality().equals(other._techStack, _techStack)&&(identical(other.isFeatured, isFeatured) || other.isFeatured == isFeatured)&&(identical(other.isPaused, isPaused) || other.isPaused == isPaused));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,githubUrl,liveUrl,imageUrl,const DeepCollectionEquality().hash(_techStack),isFeatured);
+int get hashCode => Object.hash(runtimeType,id,title,description,githubUrl,liveUrl,imageUrl,const DeepCollectionEquality().hash(_techStack),isFeatured,isPaused);
 
 @override
 String toString() {
-  return 'ProjectModel(id: $id, title: $title, description: $description, githubUrl: $githubUrl, liveUrl: $liveUrl, imageUrl: $imageUrl, techStack: $techStack, isFeatured: $isFeatured)';
+  return 'ProjectModel(id: $id, title: $title, description: $description, githubUrl: $githubUrl, liveUrl: $liveUrl, imageUrl: $imageUrl, techStack: $techStack, isFeatured: $isFeatured, isPaused: $isPaused)';
 }
 
 
@@ -267,7 +269,7 @@ abstract mixin class _$ProjectModelCopyWith<$Res> implements $ProjectModelCopyWi
   factory _$ProjectModelCopyWith(_ProjectModel value, $Res Function(_ProjectModel) _then) = __$ProjectModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String description,@JsonKey(name: 'github_url') String? githubUrl,@JsonKey(name: 'live_url') String? liveUrl,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(name: 'tech_stack') List<String> techStack,@JsonKey(name: 'is_featured') bool isFeatured
+ String id, String title, String description,@JsonKey(name: 'github_url') String? githubUrl,@JsonKey(name: 'live_url') String? liveUrl,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(name: 'tech_stack') List<String> techStack,@JsonKey(name: 'is_featured') bool isFeatured,@JsonKey(name: 'is_paused') bool isPaused
 });
 
 
@@ -284,7 +286,7 @@ class __$ProjectModelCopyWithImpl<$Res>
 
 /// Create a copy of ProjectModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? description = null,Object? githubUrl = freezed,Object? liveUrl = freezed,Object? imageUrl = freezed,Object? techStack = null,Object? isFeatured = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? description = null,Object? githubUrl = freezed,Object? liveUrl = freezed,Object? imageUrl = freezed,Object? techStack = null,Object? isFeatured = null,Object? isPaused = null,}) {
   return _then(_ProjectModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -294,6 +296,7 @@ as String?,liveUrl: freezed == liveUrl ? _self.liveUrl : liveUrl // ignore: cast
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,techStack: null == techStack ? _self._techStack : techStack // ignore: cast_nullable_to_non_nullable
 as List<String>,isFeatured: null == isFeatured ? _self.isFeatured : isFeatured // ignore: cast_nullable_to_non_nullable
+as bool,isPaused: null == isPaused ? _self.isPaused : isPaused // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
