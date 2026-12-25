@@ -4,7 +4,7 @@ set -e
 
 echo "Installing Flutter..."
 
-git clone https://github.com/flutter/flutter.git --depth 1 -b stable "$HOME/flutter"
+git clone https://github.com/flutter/flutter.git --depth 1 -b 3.44.8 "$HOME/flutter"
 
 export PATH="$HOME/flutter/bin:$PATH"
 
